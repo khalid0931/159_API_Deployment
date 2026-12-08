@@ -5,7 +5,7 @@ async function connectDatabase() {
         await db.sequelize.authenticate();
         console.log('Database connection has been established successfully.');
 
-        await db.sequelize.sync({alter: true});
+        await db.sequelize.sync();
         console.log('Database synchronized successfully.');
     } catch (error) {
         console.error('Unable to connect to the database:', error.message);

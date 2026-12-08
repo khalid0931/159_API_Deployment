@@ -9,6 +9,22 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.get("/api/health", (req, res) => {
+    res.status(200).json({
+        status: "ok",
+        databaseUrlConfigured: Boolean(
+            process.env.POSTGRES_URL ||
+            process.env.DATABASE_URL
+        ),
+        databaseVariablesConfigured: Boolean(
+            process.env.DB_USER &&
+            process.env.DB_PASS &&
+            process.env.DB_NAME &&
+            process.env.DB_HOST
+        )
+    });
+});
+
 let databaseReady = false;
 let databasePromise = null;
 

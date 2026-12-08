@@ -6,13 +6,19 @@ const development = {
   database: process.env.DB_NAME,
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,
-  dialect: process.env.DB_DIALECT,
+  dialect: process.env.DB_DIALECT || "postgres",
 };
 
 
-const production = process.env.POSTGRES_URL
+const productionDatabaseUrl =
+  process.env.POSTGRES_URL ||
+  process.env.DATABASE_URL;
+
+const production = productionDatabaseUrl
   ? {
-      use_env_variable: "POSTGRES_URL",
+      use_env_variable: process.env.POSTGRES_URL
+        ? "POSTGRES_URL"
+        : "DATABASE_URL",
       dialect: "postgres",
       dialectOptions: {
         ssl: {

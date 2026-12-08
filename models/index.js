@@ -26,6 +26,10 @@ if (config.use_env_variable) {
   sequelize = new Sequelize(url.toString(), {
     ...config,
     dialect: "postgres",
+    pool: {
+      max: 1,
+      idle: 10000
+    },
     dialectOptions: {
       ssl: {
         require: true,
