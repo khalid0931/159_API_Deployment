@@ -4,13 +4,13 @@ const authMiddleware = (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
-        if (!authHeader) {
+        if (!authHeader || !/^Bearer\s+/i.test(authHeader)) {
             return res.status(401).json({
-                message: "Authorization token tidak ditemukan"
+                message: "Format token tidak valid"
             });
         }
 
-        const token = authHeader.split(" ")[1];
+        const token = authHeader.replace(/^Bearer\s+/i, "").trim();
 
         if (!token) {
             return res.status(401).json({
