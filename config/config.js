@@ -10,17 +10,31 @@ const development = {
 };
 
 
-const production = {
-  use_env_variable: "POSTGRES_URL",
-  dialect: "postgres",
-  dialectOptions: {
-    ssl: {
-
-      rejectUnauthorized: false
-      
+const production = process.env.POSTGRES_URL
+  ? {
+      use_env_variable: "POSTGRES_URL",
+      dialect: "postgres",
+      dialectOptions: {
+        ssl: {
+          rejectUnauthorized: false
+        }
+      }
     }
-  }
-};
+  : {
+      username: process.env.DB_USER,
+      password: process.env.DB_PASS,
+      database: process.env.DB_NAME,
+      host: process.env.DB_HOST,
+      port: process.env.DB_PORT,
+      dialect: process.env.DB_DIALECT || "postgres",
+      dialectOptions: process.env.DB_SSL === "true"
+        ? {
+            ssl: {
+              rejectUnauthorized: false
+            }
+          }
+        : {}
+    };
 
 module.exports = {
   development,
