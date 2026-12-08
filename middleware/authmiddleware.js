@@ -10,9 +10,9 @@ const authMiddleware = (req, res, next) => {
             });
         }
 
-        const [scheme, token] = authHeader.split(" ");
+        const token = authHeader.split(" ")[1];
 
-        if (scheme !== "Bearer" || !token) {
+        if (!token) {
             return res.status(401).json({
                 message: 'Format token tidak valid'
             });
